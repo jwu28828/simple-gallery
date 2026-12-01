@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f4ef">
+<meta name="description" content="从零搭建 AI 辅助抖音电商选品与店铺运营系统：市场研究、数据来源、API、选品评分、利润核算、ChatGPT 与 Codex 实战。">
+<title>AI 驱动的抖音电商经营实战课</title>
+<style>
+:root{--bg:#f5f4ef;--paper:#fffefa;--ink:#202722;--muted:#68716a;--line:#e3e5dd;--green:#2f6955;--green2:#e5efe9;--blue:#355b78;--gold:#b88743;--red:#a85b4e;--shadow:0 18px 55px rgba(28,42,34,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.72;-webkit-font-smoothing:antialiased}a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}button,input{font:inherit}.topbar{height:66px;position:sticky;top:0;z-index:20;background:rgba(245,244,239,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.topinner{max-width:1440px;height:100%;margin:auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:750;letter-spacing:.04em}.brandmark{width:31px;height:31px;border-radius:10px;background:var(--green);color:white;display:grid;place-items:center;font-size:17px}.topright{display:flex;align-items:center;gap:16px;font-size:12px;color:var(--muted)}.topright a{color:var(--muted)}.hero{max-width:1440px;margin:0 auto;padding:58px 28px 34px}.hero-card{position:relative;overflow:hidden;background:#1f392f;color:#f6f4e9;border-radius:26px;padding:clamp(30px,5vw,66px);box-shadow:var(--shadow)}.hero-card:before,.hero-card:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.14);border-radius:50%;pointer-events:none}.hero-card:before{width:440px;height:440px;right:-110px;top:-220px}.hero-card:after{width:330px;height:330px;right:30px;bottom:-245px}.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#b8d2c2;font-weight:700}.hero h1{max-width:780px;font-size:clamp(34px,5.2vw,64px);line-height:1.14;letter-spacing:-.045em;margin:18px 0 16px}.hero p{max-width:720px;color:#d2ddd5;font-size:15px;margin:0}.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.pill{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.23);border-radius:999px;padding:6px 11px;color:#e4eee7;font-size:11px}.hero-note{position:absolute;right:8%;bottom:24%;font-size:clamp(70px,11vw,150px);line-height:1;color:rgba(230,241,233,.09);font-weight:800;letter-spacing:-.08em;transform:rotate(-9deg)}.layout{max-width:1440px;margin:0 auto;padding:0 28px 80px;display:grid;grid-template-columns:255px minmax(0,1fr);gap:30px;align-items:start}.sidebar{position:sticky;top:86px;max-height:calc(100vh - 105px);overflow:auto;padding:18px 14px;background:rgba(255,254,250,.74);border:1px solid var(--line);border-radius:18px}.side-title{font-size:10px;letter-spacing:.16em;color:#92998f;font-weight:800;padding:0 10px 10px}.progress-wrap{padding:0 10px 16px;border-bottom:1px solid var(--line);margin-bottom:12px}.progress-line{height:5px;background:#e8ebe5;border-radius:9px;overflow:hidden;margin-top:8px}.progress-line span{display:block;width:0;height:100%;background:var(--green);transition:width .2s}.progress-label{font-size:11px;color:var(--muted);display:flex;justify-content:space-between}.navlist{display:grid;gap:3px}.navlist a{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:9px;color:#5e675f;font-size:12px;line-height:1.4}.navlist a:hover,.navlist a.active{background:var(--green2);color:var(--green);text-decoration:none}.navnum{font-size:10px;font-weight:800;color:#9aa49a;min-width:20px;padding-top:1px}.side-foot{border-top:1px solid var(--line);margin-top:14px;padding:13px 10px 2px;font-size:10px;color:#92998f}.content{min-width:0}.intro-strip{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 20px;background:#e9eee8;border:1px solid #dce5dc;border-radius:14px;margin-bottom:22px;font-size:12px;color:#45564a}.intro-strip strong{color:#284e3d}.searchbox{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:220px}.searchbox input{border:0;outline:0;background:transparent;width:100%;font-size:12px;color:var(--ink)}.chapter{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:clamp(22px,3.2vw,38px);margin-bottom:20px;box-shadow:0 5px 18px rgba(28,42,34,.025)}.chapter-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:22px}.chapter-no{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:var(--green2);color:var(--green);display:grid;place-items:center;font-size:12px;font-weight:850}.chapter h2{font-size:clamp(22px,3vw,30px);line-height:1.25;letter-spacing:-.025em;margin:0 0 6px}.chapter-sub{font-size:12px;color:var(--muted)}h3{font-size:17px;margin:26px 0 10px;line-height:1.4}h4{font-size:14px;margin:18px 0 6px}p{margin:8px 0 13px}.lead{font-size:15px;color:#4f5c52}.muted{color:var(--muted)}.small{font-size:11px;color:var(--muted)}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fff}.card h4{margin:0 0 6px}.card p{font-size:12px;color:var(--muted);margin:0}.icon-label{font-size:10px;color:var(--green);font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}.callout{border-left:3px solid var(--green);background:#f0f5f0;padding:13px 16px;border-radius:0 10px 10px 0;margin:16px 0;font-size:13px}.callout.warn{border-left-color:var(--gold);background:#faf4e9}.callout.danger{border-left-color:var(--red);background:#fbefec}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin:12px 0 18px}table{border-collapse:collapse;width:100%;min-width:560px;font-size:12px}th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f3f5f0;color:#506052;font-size:11px;font-weight:750}tr:last-child td{border-bottom:0}td strong{color:#2e493a}.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:16px 0}.flow-step{position:relative;background:#f1f4ef;border:1px solid #e3e9e1;border-radius:12px;padding:13px}.flow-step b{display:block;font-size:12px;margin-bottom:4px}.flow-step span{font-size:10px;color:var(--muted)}.flow-step em{font-style:normal;color:var(--green);font-size:10px;font-weight:800}.score-row{display:grid;grid-template-columns:170px 1fr 48px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.scorebar{height:8px;background:#edf0eb;border-radius:9px;overflow:hidden}.scorebar span{display:block;height:100%;background:var(--green);border-radius:9px}.formula{background:#202e27;color:#e6efe8;border-radius:11px;padding:15px 17px;font:12px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;overflow:auto;margin:12px 0}.calc{border:1px solid #d9e5db;background:#f5f8f4;border-radius:14px;padding:17px;margin:18px 0}.calc h4{margin:0 0 4px}.calc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.field label{display:block;font-size:10px;color:var(--muted);margin-bottom:4px}.field input{width:100%;border:1px solid #dce3da;background:#fff;border-radius:8px;padding:9px 10px;font-size:13px;outline-color:var(--green)}.calc-result{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.result-box{flex:1;min-width:120px;background:#fff;border:1px solid #e1e7df;border-radius:10px;padding:11px}.result-box span{display:block;font-size:10px;color:var(--muted)}.result-box strong{display:block;font-size:21px;letter-spacing:-.03em;margin-top:2px}.prompt{position:relative;background:#202e27;color:#e5eee7;border-radius:12px;padding:17px;margin:13px 0}.prompt-title{font-size:10px;letter-spacing:.1em;color:#a9c6b3;font-weight:800;margin-bottom:8px}.prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:11px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace}.copybtn{margin-top:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:8px;padding:7px 11px;font-size:11px;cursor:pointer}.copybtn:hover{background:rgba(255,255,255,.16)}.checklist{display:grid;gap:8px;margin:12px 0}.check{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:12px;background:#fff}.check input{accent-color:var(--green);margin-top:4px}.check.done span{text-decoration:line-through;color:#8b938b}.tag{display:inline-block;border-radius:6px;background:#edf3ee;color:#426b53;font-size:10px;padding:3px 7px;margin:2px}.tag.gold{background:#f7f0e4;color:#8b682e}.tag.red{background:#f8ece9;color:#a75d51}.resource{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid var(--line);padding:12px 0;font-size:12px}.resource:last-child{border:0}.resource span{display:block;color:var(--muted);font-size:10px;margin-top:2px}.footer{max-width:1440px;margin:0 auto;padding:0 28px 50px;color:#899187;font-size:10px}.mobile-menu{display:none;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:7px 10px;color:var(--ink)}.hide{display:none!important}.kbd{font:10px ui-monospace,monospace;background:#eef0ea;border:1px solid #e0e3dc;border-radius:4px;padding:2px 5px}.note-list{padding-left:19px}.note-list li{margin:6px 0}.chapter-end{margin-top:20px;padding-top:13px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;color:#92998f;font-size:10px}.badge{display:inline-flex;padding:4px 8px;border-radius:999px;background:#edf3ee;color:var(--green);font-size:10px;font-weight:750}.hero-actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}.hero-actions a{display:inline-flex;border-radius:9px;padding:10px 14px;background:#e7efe8;color:#234c38;font-size:12px;font-weight:750}.hero-actions a.secondary{background:transparent;color:#e9f1eb;border:1px solid rgba(255,255,255,.3)}@media(max-width:950px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none;display:none}.sidebar.open{display:block}.mobile-menu{display:inline-flex}.topright{gap:8px}.searchbox{min-width:170px}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.topinner{padding:0 16px}.topright a{display:none}.hero{padding:24px 16px}.hero-card{border-radius:18px}.hero-note{right:4%;bottom:8%;font-size:78px}.layout{padding:0 16px 55px}.grid2,.grid3{grid-template-columns:1fr}.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.score-row{grid-template-columns:125px 1fr 38px;gap:8px}.intro-strip{align-items:flex-start;flex-direction:column}.searchbox{width:100%}.chapter{border-radius:15px;padding:21px 17px}.chapter-head{gap:11px}.chapter-no{width:36px;height:36px;flex-basis:36px}.footer{padding:0 16px 35px}}@media print{body{background:#fff}.topbar,.sidebar,.searchbox,.mobile-menu,.hero-actions,.copybtn{display:none!important}.hero{padding:15px 0}.hero-card{background:#fff;color:#111;box-shadow:none;padding:20px;border:1px solid #ddd}.hero p,.eyebrow{color:#444}.hero-note{display:none}.layout{display:block;padding:0}.chapter{break-inside:avoid;box-shadow:none;margin-bottom:12px}.footer{padding:15px 0}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topinner">
+  <div class="brand"><span class="brandmark">策</span><span>AI COMMERCE FIELD GUIDE</span></div>
+  <div class="topright"><span>学习手册 · 持续更新</span><a href="https://github.com/jwu28828/simple-gallery/tree/main/douyin-ai-course">GitHub 源文件 ↗</a><button class="mobile-menu" id="menuBtn">☰ 章节目录</button></div>
+</div></header>
+<section class="hero"><div class="hero-card">
+  <div class="eyebrow">FROM ZERO TO AI-POWERED SHOP</div>
+  <h1>AI 驱动的<br>抖音电商经营实战课</h1>
+  <p>从市场研究、商品筛选、供应链核验，到 Codex 搭建自己的选品工作台。不是教你盲目铺货，而是教你用数据做判断，用 AI 提效率，用小成本验证生意。</p>
+  <div class="hero-meta"><span class="pill">零基础可读</span><span class="pill">ChatGPT × Codex</span><span class="pill">选品优先</span><span class="pill">轻库存思路</span><span class="pill">MVP 实战</span></div>
+  <div class="hero-actions"><a href="#m00">从第一课开始 ↓</a><a class="secondary" href="#m11">查看实战任务</a></div>
+  <div class="hero-note">DO</div>
+</div></section>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="side-title">COURSE CONTENTS / 课程目录</div>
+  <div class="progress-wrap"><div class="progress-label"><span>阅读进度</span><strong id="progressText">0%</strong></div><div class="progress-line"><span id="progressBar"></span></div></div>
+  <nav class="navlist" id="navlist">
+    <a href="#m00"><span class="navnum">00</span>课程导读</a>
+    <a href="#m01"><span class="navnum">01</span>抖音店铺经营全流程</a>
+    <a href="#m02"><span class="navnum">02</span>经营模式与启动策略</a>
+    <a href="#m03"><span class="navnum">03</span>从类目到商品：选品方法</a>
+    <a href="#m04"><span class="navnum">04</span>数据从哪里来</a>
+    <a href="#m05"><span class="navnum">05</span>API 要不要接、怎么接</a>
+    <a href="#m06"><span class="navnum">06</span>100 分选品评分模型</a>
+    <a href="#m07"><span class="navnum">07</span>利润核算与定价</a>
+    <a href="#m08"><span class="navnum">08</span>ChatGPT 与 Codex 分工</a>
+    <a href="#m09"><span class="navnum">09</span>选品系统 MVP 设计</a>
+    <a href="#m10"><span class="navnum">10</span>30 天落地计划</a>
+    <a href="#m11"><span class="navnum">11</span>可直接复制的实战提示词</a>
+    <a href="#m12"><span class="navnum">12</span>检查清单与风险边界</a>
+    <a href="#m13"><span class="navnum">13</span>术语表与官方资源</a>
+  </nav>
+  <div class="side-foot">建议顺序：先学方法 → 手工验证 → 再自动化。不要反过来。</div>
+</aside>
+<main class="content" id="content">
+  <div class="intro-strip"><div><strong>本课程的核心原则：</strong>先验证生意，再建设系统；先拿到真实数据，再让 AI 分析。</div><div class="searchbox">⌕ <input id="searchInput" placeholder="搜索章节关键词…"></div></div>
+
+  <section class="chapter" id="m00" data-title="课程导读">
+    <div class="chapter-head"><div class="chapter-no">00</div><div><h2>课程导读：我们到底要做什么？</h2><div class="chapter-sub">先建立正确目标，不从“开店”直接跳到“批量铺货”。</div></div></div>
+    <p class="lead">本课程的目标不是让 AI 随口推荐几个热门商品，而是搭建一套可以反复使用的商品研究与经营决策流程：市场数据由可靠来源提供，AI 帮助解释和比较，程序负责计算，经营者负责最终决策。</p>
+    <div class="grid2">
+      <div class="card"><div class="icon-label">BUSINESS GOAL</div><h4>做一门可持续的小生意</h4><p>低成本启动、轻库存测试、供应链可控、经营数据可复盘；先找到一个能跑通的细分方向。</p></div>
+      <div class="card"><div class="icon-label">SYSTEM GOAL</div><h4>建立自己的 AI 选品工作台</h4><p>商品资料统一管理，数据来源可追溯，利润可计算，候选商品可评分、比较、复查和淘汰。</p></div>
+    </div>
+    <h3>学完后应该具备的能力</h3>
+    <ol class="note-list"><li>能区分市场需求、平台热度、竞争强度和真实利润。</li><li>知道官方数据、第三方估算、供应商报价分别能回答什么问题。</li><li>会用 ChatGPT 进行市场研究、竞品拆解和商品机会分析。</li><li>会给 Codex 清晰的目标和验收标准，让它搭建选品工作台。</li><li>能用一套统一表格和评分模型，把候选商品从几十个筛到少数值得拿样的商品。</li></ol>
+    <div class="callout"><strong>学习顺序：</strong>先用人工方式完成一轮选品，再把重复动作交给 Codex 自动化。不要一开始就接一堆 API、买一堆会员，最后系统有了，却不知道卖什么。</div>
+    <div class="chapter-end"><span>预计学习：20 分钟</span><span>下一课：经营全流程 →</span></div>
+  </section>
+
+  <section class="chapter" id="m01" data-title="抖音店铺经营全流程">
+    <div class="chapter-head"><div class="chapter-no">01</div><div><h2>抖音店铺经营全流程</h2><div class="chapter-sub">开店只是起点，选品、供应链、流量和利润才决定经营质量。</div></div></div>
+    <p>一个正常的抖音店铺，大致经历以下环节。不同类目、店铺类型和经营阶段会有差异，但整体逻辑相通。</p>
+    <div class="flow">
+      <div class="flow-step"><em>01 / RESEARCH</em><b>市场调研</b><span>需求、趋势、竞争、价格带</span></div>
+      <div class="flow-step"><em>02 / POSITION</em><b>店铺定位</b><span>人群、类目、价值主张</span></div>
+      <div class="flow-step"><em>03 / SOURCE</em><b>供应链</b><span>货源、样品、成本、履约</span></div>
+      <div class="flow-step"><em>04 / LIST</em><b>商品上架</b><span>标题、主图、详情、SKU</span></div>
+      <div class="flow-step"><em>05 / TRAFFIC</em><b>获取流量</b><span>商城、短视频、达人、直播</span></div>
+      <div class="flow-step"><em>06 / CONVERT</em><b>成交转化</b><span>价格、信任、评价、服务</span></div>
+      <div class="flow-step"><em>07 / REVIEW</em><b>数据复盘</b><span>点击、转化、退款、利润</span></div>
+      <div class="flow-step"><em>08 / SCALE</em><b>优化放大</b><span>保留优品、优化内容、扩大供给</span></div>
+    </div>
+    <h3>经营时要同时看三本账</h3>
+    <div class="grid3">
+      <div class="card"><div class="icon-label">MARKET</div><h4>市场账</h4><p>有没有人需要？需求是否持续？竞争是否已经过度？</p></div>
+      <div class="card"><div class="icon-label">UNIT ECONOMICS</div><h4>商品账</h4><p>每卖一单实际留下多少钱？退货、佣金、运费算进去了吗？</p></div>
+      <div class="card"><div class="icon-label">OPERATIONS</div><h4>经营账</h4><p>能不能稳定发货、及时售后？每天需要投入多少时间？</p></div>
+    </div>
+    <div class="callout warn"><strong>常见误区：</strong>把“上架数量”当成经营进度。上架 300 个未经验证的商品，不一定比认真研究 10 个商品更接近盈利。</div>
+    <h3>核心经营指标</h3>
+    <div class="table-wrap"><table><thead><tr><th>指标</th><th>它回答的问题</th><th>注意事项</th></tr></thead><tbody>
+      <tr><td><strong>曝光 / 展现</strong></td><td>商品有没有被展示？</td><td>不同入口的统计口径可能不同。</td></tr>
+      <tr><td><strong>点击率</strong></td><td>主图、标题、价格是否吸引目标人群？</td><td>需要结合流量来源和人群判断。</td></tr>
+      <tr><td><strong>转化率</strong></td><td>进入商品页后是否下单？</td><td>评价、详情、价格、运费和信任都会影响。</td></tr>
+      <tr><td><strong>退款 / 退货率</strong></td><td>商品和履约是否符合预期？</td><td>不能只看支付订单数。</td></tr>
+      <tr><td><strong>单笔贡献利润</strong></td><td>每完成一单实际留下多少？</td><td>必须计入佣金、投流和售后成本。</td></tr>
+    </tbody></table></div>
+    <div class="chapter-end"><span>预计学习：25 分钟</span><span>下一课：经营模式 →</span></div>
+  </section>
+
+  <section class="chapter" id="m02" data-title="经营模式与启动策略">
+    <div class="chapter-head"><div class="chapter-no">02</div><div><h2>经营模式与启动策略</h2><div class="chapter-sub">先选适合当前资源的成交方式，不必一开始就直播或投流。</div></div></div>
+    <div class="table-wrap"><table><thead><tr><th>模式</th><th>成交方式</th><th>启动特点</th><th>适合阶段</th></tr></thead><tbody>
+      <tr><td><strong>商品卡 / 商城</strong></td><td>搜索、商城推荐等商品入口</td><td>更依赖商品信息、价格、评价和平台分发</td><td>适合先做基础验证</td></tr>
+      <tr><td><strong>短视频带货</strong></td><td>内容展示商品并挂载商品链接</td><td>需要持续产出内容，适合可视化卖点</td><td>适合有内容制作能力的经营者</td></tr>
+      <tr><td><strong>达人合作</strong></td><td>达人通过精选联盟等方式推广</td><td>需核算佣金、样品、寄样和售后成本</td><td>商品验证后拓展流量</td></tr>
+      <tr><td><strong>直播带货</strong></td><td>直播间讲解、互动、成交</td><td>时间、人力、场景和运营要求更高</td><td>有稳定货盘和内容能力后再考虑</td></tr>
+    </tbody></table></div>
+    <h3>适合小团队的启动顺序</h3>
+    <ol class="note-list"><li>先完善店铺基础信息、类目资质和商品合规。</li><li>优先通过商品卡与少量短视频观察商品反馈。</li><li>有稳定点击、转化和履约表现后，再测试达人合作。</li><li>有足够货盘、内容能力和人力，再考虑直播或付费投流。</li></ol>
+    <h3>初期商品矩阵示例</h3>
+    <p>可以把首批 30 个候选商品按不同角色分层，作为测试结构，而不是平台规定或必须完成的数量。</p>
+    <div class="grid2">
+      <div class="card"><span class="tag">示例 6 款</span><h4>引流款</h4><p>有价格吸引力，降低新客尝试门槛；要避免只低价不赚钱。</p></div>
+      <div class="card"><span class="tag">示例 12 款</span><h4>利润款</h4><p>承担主要贡献利润，重点看真实成本和退货后利润。</p></div>
+      <div class="card"><span class="tag gold">示例 9 款</span><h4>测试款</h4><p>用于验证新需求、价格带和内容角度。</p></div>
+      <div class="card"><span class="tag">示例 3 款</span><h4>特色款</h4><p>用设计、组合、场景或服务形成差异化。</p></div>
+    </div>
+    <div class="callout"><strong>推荐的初始策略：</strong>商品卡 + 短视频 + 后期达人合作。先不把直播和大额投流作为起步条件。</div>
+    <div class="chapter-end"><span>预计学习：20 分钟</span><span>下一课：选品方法 →</span></div>
+  </section>
+
+  <section class="chapter" id="m03" data-title="从类目到商品：选品方法">
+    <div class="chapter-head"><div class="chapter-no">03</div><div><h2>从类目到商品：选品方法</h2><div class="chapter-sub">先找值得研究的细分市场，再挑具体商品。</div></div></div>
+    <p class="lead">不要从“我喜欢什么”直接跳到“我要卖什么”。先建立类目地图，再把市场机会转化成商品候选池。</p>
+    <h3>第一步：建立类目候选池</h3>
+    <p>初期可以广泛观察，不急着锁定某一个类目。以下只是研究方向，不是已经验证的热销结论。</p>
+    <div class="grid2">
+      <div class="card"><h4>家居美学</h4><p>桌面摆件、花器、收纳、空间氛围小物。观察：是否易运输、易破损、是否有同质化。</p></div>
+      <div class="card"><h4>文创设计</h4><p>冰箱贴、日历、装饰画、手账、原创礼品。观察：版权、设计差异、复购和礼赠场景。</p></div>
+      <div class="card"><h4>宠物用品</h4><p>玩具、外出用品、清洁用品。观察：材质安全、尺寸适配、质量与售后。</p></div>
+      <div class="card"><h4>手作材料</h4><p>DIY 套装、绘画工具、肌理画材料。观察：教程内容、套装完整度和使用门槛。</p></div>
+      <div class="card"><h4>咖啡生活</h4><p>杯具、手冲器具、收纳周边。观察：食品接触材料、质量、器具规格。</p></div>
+      <div class="card"><h4>其他待发现类目</h4><p>不预设上限。用市场需求、利润、竞争、供应链和风险统一比较。</p></div>
+    </div>
+    <h3>第二步：从类目拆到具体需求</h3>
+    <div class="formula">人群是谁 → 在什么场景遇到什么问题 → 现在怎么解决 → 现有商品哪里不满意 → 我们能提供什么不同</div>
+    <p>例如，不要只写“卖花瓶”，而要拆成“租房桌面空间小、希望低成本营造氛围、需要不易碎且容易清洁的小型花器”。需求越具体，越容易找到差异化角度。</p>
+    <h3>第三步：建立商品候选漏斗</h3>
+    <div class="flow">
+      <div class="flow-step"><em>WIDE</em><b>30 个候选</b><span>先广泛收集，保留来源</span></div>
+      <div class="flow-step"><em>FILTER</em><b>10 个初筛</b><span>检查需求、竞争和价格</span></div>
+      <div class="flow-step"><em>VERIFY</em><b>3 个深研</b><span>找供应商、算利润、拿样</span></div>
+      <div class="flow-step"><em>TEST</em><b>小批测试</b><span>观察点击、转化、退款和利润</span></div>
+    </div>
+    <p class="small">30 → 10 → 3 是便于执行的示例漏斗，不是硬性配额。候选不足时就继续研究，不要为了凑数而推荐。</p>
+    <h3>第四步：研究竞品，不是复制竞品</h3>
+    <ul class="note-list"><li>看价格带：低价、中价、高价商品分别解决什么需求？</li><li>看商品结构：主商品、套装、配件、补充装如何组合？</li><li>看用户反馈：评论和问答里反复出现哪些满意点与抱怨？</li><li>看内容表达：什么场景、演示和对比让用户理解价值？</li><li>看竞争格局：销量是否集中在少数头部商家？新店是否还有切入点？</li></ul>
+    <div class="callout warn"><strong>不要把榜单等同于机会：</strong>高销量可能意味着需求旺盛，也可能意味着竞争拥挤、投流昂贵、价格战激烈。必须结合成本和进入难度判断。</div>
+    <div class="chapter-end"><span>预计学习：35 分钟</span><span>下一课：数据来源 →</span></div>
+  </section>
+
+  <section class="chapter" id="m04" data-title="数据从哪里来">
+    <div class="chapter-head"><div class="chapter-no">04</div><div><h2>数据从哪里来</h2><div class="chapter-sub">把数据来源分层，明确每种数据能回答什么问题。</div></div></div>
+    <div class="grid2">
+      <div class="card"><div class="icon-label">01 / PLATFORM</div><h4>抖音电商罗盘</h4><p>优先核对平台内行业、同行、商品、店铺流量与成交相关数据。可用范围、指标和权限以当前账号后台为准。</p><p class="small"><a href="https://compass.jinritemai.com/" target="_blank" rel="noopener">打开电商罗盘 ↗</a></p></div>
+      <div class="card"><div class="icon-label">02 / THIRD PARTY</div><h4>第三方数据产品</h4><p>可用于补充商品趋势、达人、直播和竞品观察。先验证数据定义、更新频率、覆盖范围、导出能力和授权方式。</p><p class="small">例如蝉妈妈、飞瓜等；购买前先试用，不默认其估算值等于平台结算值。</p></div>
+      <div class="card"><div class="icon-label">03 / SUPPLY</div><h4>1688 与供应商</h4><p>收集采购价、起订量、代发条件、发货地、物流费用、退换货、质量保证和库存稳定性。</p><p class="small"><a href="https://www.1688.com/" target="_blank" rel="noopener">打开 1688 ↗</a></p></div>
+      <div class="card"><div class="icon-label">04 / AI RESEARCH</div><h4>ChatGPT 与公开资料</h4><p>用于整理类目知识、用户场景、评论主题、竞品卖点、内容方向和风险问题。AI 分析不能替代真实成交数据。</p></div>
+    </div>
+    <h3>数据可信度分层</h3>
+    <div class="table-wrap"><table><thead><tr><th>数据类型</th><th>示例</th><th>建议标签</th><th>怎么用</th></tr></thead><tbody>
+      <tr><td>平台后台数据</td><td>账号可见的商品、店铺、流量和成交指标</td><td><span class="tag">官方平台数据</span></td><td>作为主要判断依据；保留时间范围和指标定义。</td></tr>
+      <tr><td>第三方估算</td><td>估算销量、成交额、达人带货表现</td><td><span class="tag gold">第三方估算</span></td><td>用于趋势参考；与官方数据分开，不混算。</td></tr>
+      <tr><td>供应商报价</td><td>采购价、运费、代发价</td><td><span class="tag">供应商报价</span></td><td>保留报价日期、规格、阶梯价和有效期。</td></tr>
+      <tr><td>人工观察</td><td>评论痛点、内容形式、包装差异</td><td><span class="tag gold">人工观察</span></td><td>记录样本量和观察方法，避免以个别评论代表全体。</td></tr>
+      <tr><td>AI 推断</td><td>潜在人群、卖点、内容创意</td><td><span class="tag red">待验证假设</span></td><td>转化为待验证问题，不当作市场事实。</td></tr>
+    </tbody></table></div>
+    <h3>每条数据必须带上的信息</h3>
+    <ul class="note-list"><li>数据来源和原始链接 / 文件名。</li><li>采集日期、统计时间范围、指标口径。</li><li>商品 ID、商品链接、规格或 SKU。</li><li>数据类型：官方、估算、报价、人工观察、AI 假设。</li><li>是否经过人工核验，核验人和备注。</li></ul>
+    <div class="callout"><strong>原则：</strong>没有来源的数字不进入正式评分；缺失数据标记为“未知”，不能默认它有利。</div>
+    <div class="chapter-end"><span>预计学习：30 分钟</span><span>下一课：API 架构 →</span></div>
+  </section>
+
+  <section class="chapter" id="m05" data-title="API 要不要接、怎么接">
+    <div class="chapter-head"><div class="chapter-no">05</div><div><h2>API 要不要接、怎么接</h2><div class="chapter-sub">初期不必接很多接口；先证明数据有价值，再自动化采集。</div></div></div>
+    <p class="lead">API 是系统之间按规则交换数据的接口。它不是“打开就能看到所有平台数据”的万能钥匙。能否调用，取决于平台开放范围、应用类型、账号授权、接口权限和服务协议。</p>
+    <h3>五类数据源的接入策略</h3>
+    <div class="table-wrap"><table><thead><tr><th>来源</th><th>初期做法</th><th>后期可能接入</th><th>边界</th></tr></thead><tbody>
+      <tr><td><strong>抖音电商罗盘</strong></td><td>后台查看、按权限导出</td><td>仅在官方提供并授权适用接口时接入</td><td>不要假设有公开的全站竞品销量 API。</td></tr>
+      <tr><td><strong>蝉妈妈 / 飞瓜</strong></td><td>试用、核对指标、导出允许使用的数据</td><td>购买适合套餐或 API 服务</td><td>先核验授权、价格、数据口径和调用限制。</td></tr>
+      <tr><td><strong>1688 / 工厂</strong></td><td>人工询价、保存报价表</td><td>有合适授权接口时再同步</td><td>商品详情页价格不等于最终到手成本。</td></tr>
+      <tr><td><strong>OpenAI API</strong></td><td>直接用 ChatGPT 辅助研究</td><td>自建系统批量调用模型分析</td><td>ChatGPT 订阅和 API 用量分开计费。</td></tr>
+      <tr><td><strong>抖店开放平台</strong></td><td>先不接</td><td>店铺开通后，按权限接商品、库存、订单等自有店铺业务</td><td>不是任意查询全平台竞争对手数据的接口。</td></tr>
+    </tbody></table></div>
+    <h3>为什么抖店开放平台更适合后期运营连接？</h3>
+    <p>官方开放平台的文档围绕商家自研和服务商场景提供能力，覆盖商品、库存、订单、物流、售后等业务。它更适合在自己的店铺开始经营后，连接商品管理、订单同步和库存流程，而不是替代前期的市场研究。</p>
+    <p><a href="https://op.jinritemai.com/docs" target="_blank" rel="noopener">抖店开放平台文档中心 ↗</a></p>
+    <h3>推荐的分阶段技术架构</h3>
+    <div class="flow">
+      <div class="flow-step"><em>PHASE 1</em><b>人工采集</b><span>后台数据 + CSV / Excel</span></div>
+      <div class="flow-step"><em>PHASE 2</em><b>数据标准化</b><span>统一字段、去重、来源标签</span></div>
+      <div class="flow-step"><em>PHASE 3</em><b>授权 API</b><span>只接明确可用且值得付费的数据</span></div>
+      <div class="flow-step"><em>PHASE 4</em><b>定时更新</b><span>监测变化、生成报告和提醒</span></div>
+    </div>
+    <div class="callout warn"><strong>不要做的事：</strong>不要把登录态 Cookie、个人账号密码交给不可信脚本；不要绕过平台权限、验证码或访问限制去抓取数据；不要把第三方估算数据伪装成官方数据。优先使用官方导出、公开授权 API 和服务商明确允许的功能。</div>
+    <h3>OpenAI API 什么时候才值得开？</h3>
+    <p>当我们需要让自己的网页系统自动处理大量商品资料、生成批量分析、定时出报告时，才考虑接模型 API。现在用 ChatGPT 讨论和手工分析，不需要先购买 API。ChatGPT 与 API 平台采用独立计费体系，使用前查看当前价格和账单设置。</p>
+    <p><a href="https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform" target="_blank" rel="noopener">OpenAI：ChatGPT 与 API 计费说明 ↗</a></p>
+    <div class="chapter-end"><span>预计学习：35 分钟</span><span>下一课：评分模型 →</span></div>
+  </section>
+
+  <section class="chapter" id="m06" data-title="100 分选品评分模型">
+    <div class="chapter-head"><div class="chapter-no">06</div><div><h2>100 分选品评分模型</h2><div class="chapter-sub">用统一尺度比较商品，但评分不能代替硬性风控。</div></div></div>
+    <p>选品模型的目标是让不同候选商品可以横向比较。分数只是决策辅助，必须和数据可信度、风险门槛一起看。</p>
+    <div class="score-row"><strong>市场需求与增长</strong><div class="scorebar"><span style="width:100%"></span></div><b>25</b></div>
+    <div class="score-row"><strong>利润空间</strong><div class="scorebar"><span style="width:100%"></span></div><b>25</b></div>
+    <div class="score-row"><strong>竞争程度</strong><div class="scorebar"><span style="width:60%"></span></div><b>15</b></div>
+    <div class="score-row"><strong>内容传播潜力</strong><div class="scorebar"><span style="width:40%"></span></div><b>10</b></div>
+    <div class="score-row"><strong>供应链与履约</strong><div class="scorebar"><span style="width:40%"></span></div><b>10</b></div>
+    <div class="score-row"><strong>差异化空间</strong><div class="scorebar"><span style="width:40%"></span></div><b>10</b></div>
+    <div class="score-row"><strong>经营风险与合规</strong><div class="scorebar"><span style="width:20%"></span></div><b>5</b></div>
+    <p class="small">总分 100。风险项分数越高代表风险越低、越容易合规经营；但触发一票否决的风险不能靠总分抵消。</p>
+    <h3>各维度具体怎么打分？</h3>
+    <div class="table-wrap"><table><thead><tr><th>维度</th><th>主要观察点</th><th>高分表现</th><th>低分信号</th></tr></thead><tbody>
+      <tr><td>需求与增长 25</td><td>搜索、成交趋势、季节性、用户痛点</td><td>有可验证需求，趋势稳定或增长</td><td>仅短期热度，数据不足或需求不清</td></tr>
+      <tr><td>利润空间 25</td><td>到手成本、平台费用、佣金、售后、投流</td><td>保守估算后仍有正贡献利润</td><td>依赖极低采购价或忽略退货成本</td></tr>
+      <tr><td>竞争程度 15</td><td>商家数量、头部集中、价格战、差评缺口</td><td>竞争结构分散，有切入空间</td><td>头部高度集中、价格严重内卷</td></tr>
+      <tr><td>内容潜力 10</td><td>演示性、场景感、对比效果、用户理解成本</td><td>短视频容易展示价值</td><td>卖点难表达、内容成本高</td></tr>
+      <tr><td>供应链 10</td><td>稳定性、质量、交期、售后、代发</td><td>有样品、书面报价、稳定履约</td><td>报价不透明、库存不稳、售后差</td></tr>
+      <tr><td>差异化 10</td><td>设计、组合、包装、场景、服务</td><td>有真实可感知的差异</td><td>只能跟卖同款、无法建立优势</td></tr>
+      <tr><td>风险 5</td><td>资质、知识产权、质量、安全、平台规则</td><td>类目和资质明确，风险可控</td><td>侵权、资质不明、质量安全风险</td></tr>
+    </tbody></table></div>
+    <h3>可交互评分练习</h3>
+    <p class="small">拖动每个维度的分数，观察总分和初步建议。这里的数字仅为练习示例，不代表任何真实商品。</p>
+    <div class="calc">
+      <div class="field"><label>市场需求与增长（0–25）</label><input type="range" min="0" max="25" value="18" id="s1"></div>
+      <div class="field"><label>利润空间（0–25）</label><input type="range" min="0" max="25" value="17" id="s2"></div>
+      <div class="field"><label>竞争程度（0–15）</label><input type="range" min="0" max="15" value="9" id="s3"></div>
+      <div class="field"><label>内容传播潜力（0–10）</label><input type="range" min="0" max="10" value="8" id="s4"></div>
+      <div class="field"><label>供应链与履约（0–10）</label><input type="range" min="0" max="10" value="7" id="s5"></div>
+      <div class="field"><label>差异化空间（0–10）</label><input type="range" min="0" max="10" value="7" id="s6"></div>
+      <div class="field"><label>风险与合规（0–5）</label><input type="range" min="0" max="5" value="5" id="s7"></div>
+      <div class="calc-result"><div class="result-box"><span>模拟总分</span><strong id="scoreTotal">71 / 100</strong></div><div class="result-box"><span>初步建议</span><strong id="scoreAdvice">继续核验</strong></div></div>
+      <p class="small" id="scoreNote">评分结果只是辅助判断。若资质、侵权或安全风险不合格，直接暂停，不因分数高而放行。</p>
+    </div>
+    <h3>评分之外，再给数据可信度评级</h3>
+    <ul class="note-list"><li><strong>A：</strong>关键数据有官方来源或可复核凭证，成本有供应商书面报价。</li><li><strong>B：</strong>主要数据来自可靠第三方或多源交叉验证，但仍有少量未知项。</li><li><strong>C：</strong>大量数据来自估算、人工观察或 AI 假设，只适合继续研究。</li></ul>
+    <div class="callout"><strong>推荐逻辑：</strong>高分 + 高可信度 + 无硬性风险 → 优先拿样；高分但数据可信度低 → 先补数据；低分 → 暂缓或淘汰。</div>
+    <div class="chapter-end"><span>预计学习：40 分钟</span><span>下一课：利润核算 →</span></div>
+  </section>
+
+  <section class="chapter" id="m07" data-title="利润核算与定价">
+    <div class="chapter-head"><div class="chapter-no">07</div><div><h2>利润核算与定价</h2><div class="chapter-sub">销量不等于利润，成交额更不等于到手收入。</div></div></div>
+    <p>商品是否值得做，必须落到单笔订单的贡献利润。不要只用“售价减采购价”来估算。</p>
+    <div class="formula">单笔贡献利润 = 实际成交收入 − 商品采购成本 − 包装成本 − 物流成本 − 平台相关费用 − 达人佣金 − 推广费用分摊 − 售后损耗预留</div>
+    <p class="small">具体费用项目、费率和结算口径以店铺类目、平台协议、达人合作和实际账单为准；税费及固定运营成本应按经营主体情况另行核算。</p>
+    <h3>利润测算练习器</h3>
+    <p class="small">以下预设数字仅为演示，修改成供应商真实报价和店铺实际费用后再判断。</p>
+    <div class="calc">
+      <h4>单笔订单贡献利润计算</h4>
+      <div class="calc-grid">
+        <div class="field"><label>实际成交收入（元）</label><input type="number" min="0" step=".01" value="59" id="pPrice"></div>
+        <div class="field"><label>采购成本（元）</label><input type="number" min="0" step=".01" value="22" id="pCost"></div>
+        <div class="field"><label>物流成本（元）</label><input type="number" min="0" step=".01" value="4" id="pShip"></div>
+        <div class="field"><label>包装成本（元）</label><input type="number" min="0" step=".01" value="1" id="pPack"></div>
+        <div class="field"><label>平台相关费用（元）</label><input type="number" min="0" step=".01" value="1.8" id="pFee"></div>
+        <div class="field"><label>达人佣金（元）</label><input type="number" min="0" step=".01" value="6" id="pCommission"></div>
+        <div class="field"><label>推广费用分摊（元）</label><input type="number" min="0" step=".01" value="3" id="pAds"></div>
+        <div class="field"><label>售后损耗预留（元）</label><input type="number" min="0" step=".01" value="2.5" id="pAfter"></div>
+      </div>
+      <div class="calc-result"><div class="result-box"><span>单笔贡献利润</span><strong id="profitResult">¥18.70</strong></div><div class="result-box"><span>贡献利润率</span><strong id="marginResult">31.7%</strong></div><div class="result-box"><span>盈亏状态</span><strong id="profitState">正贡献</strong></div></div>
+    </div>
+    <h3>必须考虑的隐性成本</h3>
+    <ul class="note-list"><li>活动折扣、优惠券和平台补贴的承担方。</li><li>达人佣金、寄样费用、样品损耗。</li><li>退货运费、仅退款、补发、破损和质量问题。</li><li>投流成本，以及素材制作和人工时间。</li><li>库存占用、滞销折价和供应商起订量。</li><li>税费、软件服务费和固定经营费用。</li></ul>
+    <div class="callout warn"><strong>重要：</strong>上面的计算器算的是单笔贡献利润示例，不等于净利润，也没有替你计算所有税费和固定成本。真实决策要做保守、基准、乐观三种情景测算。</div>
+    <h3>三种情景怎么做？</h3>
+    <div class="table-wrap"><table><thead><tr><th>情景</th><th>需求假设</th><th>成本假设</th><th>用途</th></tr></thead><tbody>
+      <tr><td><strong>保守</strong></td><td>销量偏低、退款偏高</td><td>采购与物流按较高值</td><td>判断最差情况下会不会亏损失控。</td></tr>
+      <tr><td><strong>基准</strong></td><td>参考可核验的同类数据</td><td>采用当前有效报价</td><td>作为初始经营预算。</td></tr>
+      <tr><td><strong>乐观</strong></td><td>转化和复购改善</td><td>采购阶梯价下降</td><td>评估跑通后是否值得扩大。</td></tr>
+    </tbody></table></div>
+    <div class="chapter-end"><span>预计学习：30 分钟</span><span>下一课：AI 分工 →</span></div>
+  </section>
+
+  <section class="chapter" id="m08" data-title="ChatGPT 与 Codex 分工">
+    <div class="chapter-head"><div class="chapter-no">08</div><div><h2>ChatGPT 与 Codex 分工</h2><div class="chapter-sub">一个负责研究和判断，一个负责把流程做成工具。</div></div></div>
+    <div class="grid2">
+      <div class="card"><div class="icon-label">RESEARCHER</div><h4>ChatGPT：选品研究员</h4><p>研究市场、整理信息、解释数据、分析用户需求、拆解竞品、提出假设、形成推荐理由和风险清单。</p></div>
+      <div class="card"><div class="icon-label">BUILDER</div><h4>Codex：系统工程师</h4><p>开发导入工具、商品数据库、标准化、去重、评分、利润计算、筛选、报告导出和自动化流程。</p></div>
+    </div>
+    <h3>正确的协作方式</h3>
+    <div class="flow">
+      <div class="flow-step"><em>INPUT</em><b>收集真实数据</b><span>罗盘、供应商、允许导出的资料</span></div>
+      <div class="flow-step"><em>THINK</em><b>ChatGPT 分析</b><span>需求、竞争、内容和风险</span></div>
+      <div class="flow-step"><em>BUILD</em><b>Codex 处理</b><span>结构化、计算、排序、生成报告</span></div>
+      <div class="flow-step"><em>DECIDE</em><b>人工核验</b><span>询价、拿样、测试、经营决策</span></div>
+    </div>
+    <h3>哪些工作适合交给 AI？</h3>
+    <div class="table-wrap"><table><thead><tr><th>任务</th><th>适合交给谁</th><th>最终需要什么证据</th></tr></thead><tbody>
+      <tr><td>整理类目与用户场景</td><td>ChatGPT</td><td>真实搜索词、评论样本、平台数据</td></tr>
+      <tr><td>评论主题归类</td><td>ChatGPT + Codex</td><td>原始评论样本与统计范围</td></tr>
+      <tr><td>利润与评分计算</td><td>Codex 写确定性程序</td><td>实际报价、费率、订单成本</td></tr>
+      <tr><td>竞品差异分析</td><td>ChatGPT</td><td>竞品链接、可核验截图和指标</td></tr>
+      <tr><td>商品主图和内容创意</td><td>ChatGPT 辅助，人工审校</td><td>真实商品、版权与宣传合规检查</td></tr>
+      <tr><td>采购与最终上架</td><td>人工决策</td><td>样品验收、资质和店铺规则</td></tr>
+    </tbody></table></div>
+    <div class="callout"><strong>关键分工：</strong>AI 可以提出判断，但不能编造销量；模型可以解释利润，但不能代替程序计算；程序可以排序，但不能替经营者承担采购风险。</div>
+    <div class="chapter-end"><span>预计学习：25 分钟</span><span>下一课：MVP 设计 →</span></div>
+  </section>
+
+  <section class="chapter" id="m09" data-title="选品系统 MVP 设计">
+    <div class="chapter-head"><div class="chapter-no">09</div><div><h2>选品系统 MVP 设计</h2><div class="chapter-sub">第一版只做能帮助决策的核心功能，先不做复杂自动采集。</div></div></div>
+    <p>建议项目名：<strong>Douyin AI Product Scout｜抖音 AI 选品工作台</strong>。第一版先做本地可运行的 Web 应用，支持 Excel / CSV 导入；后续再接 API 和部署云端。</p>
+    <h3>第一版功能清单</h3>
+    <div class="grid3">
+      <div class="card"><h4>商品候选池</h4><p>导入、去重、筛选、搜索、状态管理。</p></div>
+      <div class="card"><h4>数据标准化</h4><p>统一字段、来源、采集日期和数据口径。</p></div>
+      <div class="card"><h4>评分与排序</h4><p>100 分模型、可配置权重、可信度评级。</p></div>
+      <div class="card"><h4>利润测算</h4><p>成本明细、贡献利润、情景分析。</p></div>
+      <div class="card"><h4>供应商管理</h4><p>报价、起订量、交期、代发、样品记录。</p></div>
+      <div class="card"><h4>选品报告</h4><p>推荐、观察、暂缓、淘汰及理由导出。</p></div>
+    </div>
+    <h3>建议的数据结构</h3>
+    <div class="table-wrap"><table><thead><tr><th>数据表</th><th>主要字段</th><th>用途</th></tr></thead><tbody>
+      <tr><td><strong>products</strong></td><td>product_id、名称、类目、链接、SKU、售价、状态</td><td>商品主档案。</td></tr>
+      <tr><td><strong>data_sources</strong></td><td>来源类型、来源链接、采集时间、统计区间、原始文件</td><td>数据可追溯。</td></tr>
+      <tr><td><strong>market_metrics</strong></td><td>搜索、成交、趋势、竞品数、指标定义、可信度</td><td>市场表现记录。</td></tr>
+      <tr><td><strong>supplier_quotes</strong></td><td>供应商、采购价、MOQ、物流、代发、交期、报价日期</td><td>供应链比较。</td></tr>
+      <tr><td><strong>evaluations</strong></td><td>各维度分数、总分、风险项、推荐状态、评估时间</td><td>选品决策。</td></tr>
+      <tr><td><strong>test_results</strong></td><td>测试日期、曝光、点击、成交、退款、实际利润</td><td>回看预测是否准确。</td></tr>
+    </tbody></table></div>
+    <h3>第一版页面结构</h3>
+    <ol class="note-list"><li><strong>总览：</strong>候选数量、待核验数量、推荐数量、最近更新。</li><li><strong>市场机会：</strong>类目、关键词、需求趋势和研究记录。</li><li><strong>商品列表：</strong>价格、成本、评分、可信度和状态。</li><li><strong>商品详情：</strong>数据来源、竞品、供应商、成本和风险。</li><li><strong>评分设置：</strong>权重、打分规则、硬性淘汰条件。</li><li><strong>报告中心：</strong>导出 Excel / CSV 和选品分析报告。</li></ol>
+    <h3>技术实现建议</h3>
+    <div class="table-wrap"><table><thead><tr><th>层次</th><th>第一版建议</th><th>原因</th></tr></thead><tbody>
+      <tr><td>前端</td><td>简单响应式 Web 页面</td><td>先确保好用，避免过早复杂化。</td></tr>
+      <tr><td>数据</td><td>本地 SQLite 或结构化文件</td><td>方便备份、测试和迭代；云端同步以后再做。</td></tr>
+      <tr><td>导入导出</td><td>CSV / Excel</td><td>兼容平台导出和人工整理数据。</td></tr>
+      <tr><td>AI</td><td>先由 ChatGPT 人工分析</td><td>先验证提示词和工作流，再决定 API。</td></tr>
+      <tr><td>部署</td><td>GitHub + Vercel 静态教材 / 前端</td><td>适合展示和分享；涉及密钥与数据库的后端需单独设计。</td></tr>
+    </tbody></table></div>
+    <div class="callout warn"><strong>架构提醒：</strong>不要把 OpenAI API Key、抖店密钥、供应商账号密码写进前端代码或提交到公开 GitHub。需要调用 API 时，应通过受保护的服务端和环境变量管理密钥。</div>
+    <div class="chapter-end"><span>预计学习：45 分钟</span><span>下一课：30 天计划 →</span></div>
+  </section>
+
+  <section class="chapter" id="m10" data-title="30 天落地计划">
+    <div class="chapter-head"><div class="chapter-no">10</div><div><h2>30 天落地计划</h2><div class="chapter-sub">用四周跑通“研究—验证—工具化”，不要把时间都花在搭系统上。</div></div></div>
+    <div class="table-wrap"><table><thead><tr><th>时间</th><th>目标</th><th>具体工作</th><th>交付物</th></tr></thead><tbody>
+      <tr><td><strong>第 1 周</strong></td><td>市场研究</td><td>学习罗盘；研究多个类目；建立候选商品池；整理竞争、价格和需求线索。</td><td>类目研究表、30 个候选商品（示例目标）</td></tr>
+      <tr><td><strong>第 2 周</strong></td><td>供应链核验</td><td>筛选 10 个；联系供应商；获取书面报价；核对样品、发货和售后。</td><td>供应商报价表、3 个深研商品</td></tr>
+      <tr><td><strong>第 3 周</strong></td><td>系统 MVP</td><td>让 Codex 搭建导入、去重、评分、利润核算、筛选和导出。</td><td>可运行的选品工作台</td></tr>
+      <tr><td><strong>第 4 周</strong></td><td>小规模验证</td><td>完成类目资质检查、样品验收；选择少量商品测试内容和商品卡；记录实际表现。</td><td>测试记录、复盘报告、下一轮商品清单</td></tr>
+    </tbody></table></div>
+    <h3>每周复盘五个问题</h3>
+    <ol class="note-list"><li>本周新增了哪些有来源的数据？</li><li>哪些商品被淘汰？淘汰理由是否充分？</li><li>哪个关键假设还没有证据？</li><li>供应商报价和实际到手成本是否一致？</li><li>下周最值得验证的一件事是什么？</li></ol>
+    <div class="callout"><strong>预算纪律：</strong>先设试错预算上限，不因为某个商品“看起来很火”就扩大采购。拿样、小批量测试、推广和售后周转分别记账。</div>
+    <div class="chapter-end"><span>预计学习：20 分钟</span><span>下一课：提示词库 →</span></div>
+  </section>
+
+  <section class="chapter" id="m11" data-title="可直接复制的实战提示词">
+    <div class="chapter-head"><div class="chapter-no">11</div><div><h2>可直接复制的实战提示词</h2><div class="chapter-sub">把任务、数据边界和验收标准说清楚，AI 才能稳定工作。</div></div></div>
+    <div class="prompt"><div class="prompt-title">PROMPT 01 / CHATGPT 市场研究</div><pre id="prompt1">请担任我的抖音电商选品研究员。不要先限定商品类目，请研究当前抖音电商市场，寻找适合小型新商家、低成本启动、轻库存经营的商品机会。
+
+优先分析：
+1. 商品需求和可验证的趋势；
+2. 竞争商家、头部集中度和价格带；
+3. 用户购买场景、痛点和评论反馈；
+4. 短视频展示潜力；
+5. 供应链可得性和初步成本；
+6. 资质、知识产权、质量和售后风险。
+
+先建立候选商品池，再筛选值得深入研究的商品。每个商品请给出推荐理由、需要核验的数据、建议零售价区间（如无可靠依据则标记未知）、成本测算方法、风险和下一步验证动作。
+
+硬性要求：
+- 使用可核验的公开数据和可靠来源；
+- 不得编造销量、GMV、搜索量或市场份额；
+- 区分官方数据、第三方估算、人工观察和 AI 推断；
+- 缺失数据标记为未知，不要猜；
+- 不要直接建议采购或上架，先形成待验证清单。</pre><button class="copybtn" data-copy="prompt1">复制这段提示词</button></div>
+    <div class="prompt"><div class="prompt-title">PROMPT 02 / CHATGPT 商品深度分析</div><pre id="prompt2">请对下面这款候选商品做深度选品分析。我会提供商品链接、抖音市场数据、竞品信息和供应商报价。
+
+请按以下结构输出：
+A. 商品是什么，解决谁的什么问题；
+B. 需求证据、数据来源、统计时间范围和可信度；
+C. 主要竞品、价格带、差异化空间；
+D. 供应链核验：采购价、MOQ、代发、物流、交期、售后；
+E. 单笔贡献利润：列出每项成本，不得自行编造费率；
+F. 100 分选品评分及逐项理由；
+G. 一票否决风险；
+H. 仍然未知的关键问题；
+I. 建议结论：推荐拿样 / 继续观察 / 暂缓 / 淘汰。
+
+所有推断都要标记为推断，并指出验证方法。</pre><button class="copybtn" data-copy="prompt2">复制这段提示词</button></div>
+    <div class="prompt"><div class="prompt-title">PROMPT 03 / CODEX 第一阶段开发任务</div><pre id="prompt3">项目名称：Douyin AI Product Scout（抖音 AI 选品工作台）。
+
+目标：建立一个个人使用的 AI 电商选品工作台，帮助我从市场候选商品中筛选有需求、有利润、有竞争空间的商品。
+
+请自主检查当前项目环境，设计并实现第一阶段 MVP。需要支持：
+- Excel / CSV 商品数据导入；
+- 字段标准化、商品去重；
+- 数据来源、采集日期、统计区间和可信度记录；
+- 商品候选池、搜索、筛选、排序和状态管理；
+- 可配置的 100 分选品评分模型；
+- 由确定性代码完成的利润计算；
+- 供应商报价、MOQ、代发、交期和样品记录；
+- 推荐 / 观察 / 暂缓 / 淘汰状态；
+- Excel / CSV 报告导出；
+- 示例数据、测试用例和启动说明。
+
+硬边界：
+- 第一阶段不购买第三方 API；
+- 不抓取抖音登录态接口，不模拟登录，不绕过访问限制；
+- 不自动采购、不自动上架、不自动推广；
+- 未知数据不得默认为有利，不允许 AI 猜测成本或销量；
+- 不把密钥写入前端或提交到 GitHub；
+- 不覆盖当前目录中无关文件。
+
+验收标准：
+- 能导入真实 CSV / Excel；
+- 能查看、管理和去重商品；
+- 能自动评分并计算利润；
+- 能按类目、价格、利润、评分和状态筛选；
+- 能记录供应商报价；
+- 能导出选品报告；
+- 有测试用例并实际运行通过；
+- 有清晰的本地启动和备份说明。
+
+请先给出简短实施计划，再自主完成。优先保证数据正确、结构清晰、容易维护，不要为了炫技增加不必要的复杂度。</pre><button class="copybtn" data-copy="prompt3">复制这段提示词</button></div>
+    <div class="prompt"><div class="prompt-title">PROMPT 04 / 每周选品复盘</div><pre id="prompt4">请根据本周新增的商品数据、供应商报价和测试结果，生成选品复盘报告。
+
+请回答：
+1. 本周新增了哪些可靠数据？来源和时间范围是什么？
+2. 哪些商品的需求信号增强或减弱？
+3. 哪些商品的利润测算发生变化？变化来自哪里？
+4. 哪些商品应从推荐调整为观察、暂缓或淘汰？
+5. 哪些数据仍然缺失，最值得优先补齐？
+6. 下周最值得拿样或小规模测试的商品是哪几个？为什么？
+
+不要只按总分排序。优先考虑数据可信度、真实贡献利润和硬性风险。所有结论都要能追溯到具体数据。</pre><button class="copybtn" data-copy="prompt4">复制这段提示词</button></div>
+    <div class="chapter-end"><span>实战建议：先用 Prompt 01 研究，再用 Prompt 02 深挖</span><span>下一课：检查清单 →</span></div>
+  </section>
+
+  <section class="chapter" id="m12" data-title="检查清单与风险边界">
+    <div class="chapter-head"><div class="chapter-no">12</div><div><h2>检查清单与风险边界</h2><div class="chapter-sub">把关键动作变成检查表，减少凭感觉做决定。</div></div></div>
+    <h3>选品前检查</h3>
+    <div class="checklist">
+      <label class="check"><input type="checkbox"><span>我能说清楚目标消费者、使用场景和购买理由。</span></label>
+      <label class="check"><input type="checkbox"><span>关键市场数据有来源、采集时间和统计口径。</span></label>
+      <label class="check"><input type="checkbox"><span>官方数据和第三方估算没有混在一起。</span></label>
+      <label class="check"><input type="checkbox"><span>我研究了竞品，不是只看榜单排名。</span></label>
+      <label class="check"><input type="checkbox"><span>我知道商品所属类目、资质要求和平台限制。</span></label>
+    </div>
+    <h3>供应链检查</h3>
+    <div class="checklist">
+      <label class="check"><input type="checkbox"><span>已经联系供应商，并拿到可复核的报价。</span></label>
+      <label class="check"><input type="checkbox"><span>已确认 SKU、MOQ、阶梯价、发货地和交期。</span></label>
+      <label class="check"><input type="checkbox"><span>已确认代发、包装、物流、退换货和质量责任。</span></label>
+      <label class="check"><input type="checkbox"><span>重要商品已经拿样并检查质量。</span></label>
+      <label class="check"><input type="checkbox"><span>已经评估断货、涨价、滞销和售后风险。</span></label>
+    </div>
+    <h3>上线前检查</h3>
+    <div class="checklist">
+      <label class="check"><input type="checkbox"><span>商品标题、图片、详情和宣传用语真实准确。</span></label>
+      <label class="check"><input type="checkbox"><span>图片、字体、商标、外观和素材具有合法使用依据。</span></label>
+      <label class="check"><input type="checkbox"><span>类目资质、品牌授权和商品合规要求已核对。</span></label>
+      <label class="check"><input type="checkbox"><span>运费、发货时效、库存和售后规则已确认。</span></label>
+      <label class="check"><input type="checkbox"><span>利润模型计入平台费用、佣金、推广和售后预留。</span></label>
+    </div>
+    <h3>一票否决或暂停核验的情形</h3>
+    <div class="callout danger"><strong>出现以下情况，不要因为评分高而继续：</strong><ul class="note-list"><li>类目准入、经营资质或必要授权无法确认。</li><li>疑似侵权、仿冒、虚假宣传或来源不明。</li><li>产品存在明显安全、质量或售后风险。</li><li>供应商不愿明确商品规格、责任、发货和售后。</li><li>真实成本无法核算，保守情景下持续亏损。</li><li>数据采集方式违反平台规则、服务协议或个人信息保护要求。</li></ul></div>
+    <h3>每个商品的最终决策记录</h3>
+    <div class="table-wrap"><table><thead><tr><th>状态</th><th>进入条件</th><th>下一步动作</th></tr></thead><tbody>
+      <tr><td><span class="tag">推荐拿样</span></td><td>评分较高、关键数据可信、无硬性风险、利润模型可行</td><td>拿样、复核质量、做小规模测试。</td></tr>
+      <tr><td><span class="tag gold">继续观察</span></td><td>有需求线索，但竞争、成本或数据仍有未知</td><td>补齐证据，不急着采购。</td></tr>
+      <tr><td><span class="tag gold">暂缓</span></td><td>市场或利润条件暂不理想，但未来可能变化</td><td>设置复查条件和日期。</td></tr>
+      <tr><td><span class="tag red">淘汰</span></td><td>硬性风险、无利润空间或无可行供应链</td><td>记录原因，避免重复研究。</td></tr>
+    </tbody></table></div>
+    <div class="callout">勾选状态只保存在当前浏览器。若更换设备或清理浏览器数据，记录可能丢失；正式运营时应将检查结果写入自己的项目数据库。</div>
+    <div class="chapter-end"><span>预计学习：25 分钟</span><span>下一课：术语与资源 →</span></div>
+  </section>
+
+  <section class="chapter" id="m13" data-title="术语表与官方资源">
+    <div class="chapter-head"><div class="chapter-no">13</div><div><h2>术语表与官方资源</h2><div class="chapter-sub">常用词汇、平台入口和继续学习的资料清单。</div></div></div>
+    <h3>常用术语</h3>
+    <div class="table-wrap"><table><thead><tr><th>术语</th><th>含义</th></tr></thead><tbody>
+      <tr><td><strong>商品卡</strong></td><td>商品通过商城、搜索等商品展示入口获得曝光和成交的经营方式。</td></tr>
+      <tr><td><strong>SKU</strong></td><td>商品库存单位，通常对应不同规格、颜色、尺寸或组合。</td></tr>
+      <tr><td><strong>MOQ</strong></td><td>Minimum Order Quantity，最低起订量。</td></tr>
+      <tr><td><strong>GMV</strong></td><td>商品交易总额类指标；具体口径要看平台或数据服务商定义，不等于商家收入或利润。</td></tr>
+      <tr><td><strong>CTR</strong></td><td>点击率，通常指点击量与曝光量的比值，具体统计口径以平台为准。</td></tr>
+      <tr><td><strong>CVR</strong></td><td>转化率，需明确是点击到下单、访问到支付还是其他口径。</td></tr>
+      <tr><td><strong>API</strong></td><td>应用程序接口，让不同系统按授权规则交换数据或执行操作。</td></tr>
+      <tr><td><strong>MVP</strong></td><td>最小可行产品：用最少功能验证核心价值的第一版工具。</td></tr>
+      <tr><td><strong>贡献利润</strong></td><td>扣除与单笔订单直接相关的成本后留下的金额，仍不等于最终净利润。</td></tr>
+    </tbody></table></div>
+    <h3>官方入口与资料</h3>
+    <div class="resource"><div><strong>抖音电商学习中心 · 商家专区</strong><span>入驻资质、类目、保证金、学习课程</span></div><a href="https://school.jinritemai.com/doudian/web/shopin" target="_blank" rel="noopener">打开 ↗</a></div>
+    <div class="resource"><div><strong>抖店新商家权益</strong><span>查看新商家学习课程、官方数据工具等权益说明</span></div><a href="https://fxg.jinritemai.com/question/interest" target="_blank" rel="noopener">打开 ↗</a></div>
+    <div class="resource"><div><strong>抖音电商罗盘</strong><span>登录后查看当前账号可用的数据和分析功能</span></div><a href="https://compass.jinritemai.com/" target="_blank" rel="noopener">打开 ↗</a></div>
+    <div class="resource"><div><strong>抖店开放平台文档</strong><span>商家自研、服务商、商品、库存、订单等 API 文档</span></div><a href="https://op.jinritemai.com/docs" target="_blank" rel="noopener">打开 ↗</a></div>
+    <div class="resource"><div><strong>1688</strong><span>供应商、工厂、批发和代发条件核验</span></div><a href="https://www.1688.com/" target="_blank" rel="noopener">打开 ↗</a></div>
+    <div class="resource"><div><strong>OpenAI API 计费说明</strong><span>ChatGPT 订阅与 API 平台独立计费</span></div><a href="https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform" target="_blank" rel="noopener">打开 ↗</a></div>
+    <div class="resource"><div><strong>GitHub 创建仓库文档</strong><span>新建仓库、README 和代码管理</span></div><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository" target="_blank" rel="noopener">打开 ↗</a></div>
+    <div class="resource"><div><strong>Vercel Git 部署文档</strong><span>连接 GitHub 后，通过 push 自动部署</span></div><a href="https://vercel.com/docs/git" target="_blank" rel="noopener">打开 ↗</a></div>
+    <h3>教材使用说明</h3>
+    <p>本教材根据实际项目讨论整理，适合用于学习和搭建个人工作流，不是抖音平台官方培训材料，也不构成收益保证。平台功能、类目准入、保证金、技术服务费、API 权限及第三方服务价格都可能变化；执行前请以平台最新规则、合同和账号后台为准。</p>
+    <div class="callout"><strong>最后记住：</strong>先找到有真实需求的商品，再确认供应链和利润；先用人工流程跑通，再把重复动作交给系统；先小规模验证，再考虑扩大经营。</div>
+    <div class="chapter-end"><span>课程版本：V1.0 · 2026-12-01</span><span>完成学习 ✓</span></div>
+  </section>
+</main>
+</div>
+<footer class="footer">AI 驱动的抖音电商经营实战课 · V1.0 · 2026-12-01<br>课程内容会随平台规则、数据产品和工具能力变化持续更新。</footer>
+<script>
+(function(){
+  var nav=document.getElementById('navlist');
+  var links=Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var chapters=Array.prototype.slice.call(document.querySelectorAll('.chapter'));
+  var progressBar=document.getElementById('progressBar');
+  var progressText=document.getElementById('progressText');
+  var search=document.getElementById('searchInput');
+  var menuBtn=document.getElementById('menuBtn');
+  var sidebar=document.getElementById('sidebar');
+  function updateProgress(){
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    var pct=max>0?Math.min(100,Math.round(window.scrollY/max*100)):0;
+    progressBar.style.width=pct+'%';progressText.textContent=pct+'%';
+  }
+  function updateActive(){
+    var current=chapters[0].id;
+    chapters.forEach(function(ch){if(ch.getBoundingClientRect().top<150)current=ch.id;});
+    links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+current);});
+  }
+  window.addEventListener('scroll',function(){updateProgress();updateActive();},{passive:true});
+  updateProgress();updateActive();
+  if(menuBtn){menuBtn.addEventListener('click',function(){sidebar.classList.toggle('open');});}
+  links.forEach(function(a){a.addEventListener('click',function(){sidebar.classList.remove('open');});});
+  if(search){search.addEventListener('input',function(){
+    var q=search.value.trim().toLowerCase();
+    chapters.forEach(function(ch){ch.classList.toggle('hide',q && ch.innerText.toLowerCase().indexOf(q)===-1);});
+    links.forEach(function(a){var target=document.querySelector(a.getAttribute('href'));a.classList.toggle('hide',target.classList.contains('hide'));});
+  });}
+  document.querySelectorAll('[data-copy]').forEach(function(btn){btn.addEventListener('click',function(){
+    var el=document.getElementById(btn.getAttribute('data-copy'));
+    if(navigator.clipboard && window.isSecureContext){navigator.clipboard.writeText(el.innerText).then(function(){btn.textContent='已复制 ✓';setTimeout(function(){btn.textContent='复制这段提示词';},1600);});}
+    else{var range=document.createRange();range.selectNodeContents(el);var sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);btn.textContent='已选中，请复制';}
+  });});
+  var scoreIds=['s1','s2','s3','s4','s5','s6','s7'];
+  function score(){
+    var total=scoreIds.reduce(function(sum,id){return sum+Number(document.getElementById(id).value||0);},0);
+    document.getElementById('scoreTotal').textContent=total+' / 100';
+    var advice=total>=80?'优先深度核验':total>=65?'继续核验':total>=50?'观察补数据':'暂缓 / 淘汰';
+    document.getElementById('scoreAdvice').textContent=advice;
+  }
+  scoreIds.forEach(function(id){document.getElementById(id).addEventListener('input',score);});
+  function num(id){return Math.max(0,Number(document.getElementById(id).value)||0);}
+  function money(n){return '¥'+n.toFixed(2);}
+  function profit(){
+    var revenue=num('pPrice');
+    var costs=['pCost','pShip','pPack','pFee','pCommission','pAds','pAfter'].reduce(function(s,id){return s+num(id);},0);
+    var p=revenue-costs;var m=revenue>0?p/revenue*100:0;
+    document.getElementById('profitResult').textContent=money(p);
+    document.getElementById('marginResult').textContent=m.toFixed(1)+'%';
+    document.getElementById('profitState').textContent=p>0?'正贡献':p===0?'持平':'负贡献';
+    document.getElementById('profitState').style.color=p>0?'#2f6955':p<0?'#a85b4e':'#9a783d';
+  }
+  ['pPrice','pCost','pShip','pPack','pFee','pCommission','pAds','pAfter'].forEach(function(id){document.getElementById(id).addEventListener('input',profit);});
+  profit();
+  document.querySelectorAll('.check input').forEach(function(box,i){
+    var key='douyin-course-check-'+i;
+    box.checked=localStorage.getItem(key)==='1';
+    box.closest('.check').classList.toggle('done',box.checked);
+    box.addEventListener('change',function(){localStorage.setItem(key,box.checked?'1':'0');box.closest('.check').classList.toggle('done',box.checked);});
+  });
+})();
+</script>
+</body>
+</html>
